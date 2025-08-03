@@ -1,0 +1,117 @@
+:root {
+    --text-color: #DBE4EF;
+    --card-front-color: #144480;
+    --card-back-color: #00F4BF;
+}
+
+
+body {
+  background: url('./img/bg-desktop.webp');
+  font-family: arial;
+  margin: 0;
+  padding: 0;
+}
+
+footer {
+  background-color: black; /*cor de fundo*/
+  color: white; /*cor do texto*/
+  position: fixed; /*deixando o footer fixado no mesmo lugar*/
+  bottom: 0; /*colocando 0 para o footer ficar no fim da página*/
+  width: 100%; /*preechendo toda a largura da tela */
+  height: 2rem; /*32px*/
+  padding-bottom: 20px;
+}
+
+footer p {
+  text-align: center;
+  font-size: 1rem; /*16px*/
+  margin-bottom: 1rem; /*16px*/
+}
+#container {
+  display: flex; /*Deixa os elementos lado a lado*/
+}
+
+.cartao {
+  margin: 1rem 1rem; /* Define margem superior/inferior e direita/esquerda de 1rem */
+
+  height: 20rem; /* Define uma altura fixa de 20rem para o elemento */
+  flex-grow: 1; /* Permite que o elemento cresça e ocupe o espaço disponível */
+  flex-basis: calc(
+    33% - 6rem
+  ); /* Define o tamanho base como 33% do container menos 6rem */
+}
+
+.cartao-conteudo {
+  text-align: center; /* Alinha horizontalmente o conteúdo (como texto) ao centro */
+  background-color: var(--card-front-color); /* Define a cor de fundo */
+  height: 100%; /* Faz o elemento ter 100% da altura do elemento pai */
+
+
+
+  /*FAZER ESSA PARTE QUANDO COMEÇÃO .cartao:hover .cartao-conteudo (LINHA 78)*/
+transform-style: preserve-3d; /* 
+  Faz com que os elementos filhos mantenham sua posição no espaço 3D. 
+  Isso é essencial ao trabalhar com transformações 3D, como rotações ou 
+  animações em cubos e cartões virando.
+*/
+
+transition: transform 300ms ease-in-out; /* 
+  Define uma transição suave para transformações (como rotate, scale ou translate),
+  com duração de 300 milissegundos e efeito de aceleração/desaceleração (ease-in-out).
+*/
+}
+
+.cartao-conteudo h3 {
+ color: var(--text-color);
+ border: 1px solid var(--text-color);
+  text-align: left; /* Alinha o conteúdo (como texto) à esquerda */
+  position: absolute; /* Posiciona o elemento de forma absoluta em relação ao elemento pai com posição relativa */
+  margin: 0.5rem; /* Define uma margem de 0.5rem em todos os lados (externa ao elemento) */
+border-radius: 0.6rem; /* Arredonda os cantos do elemento */
+padding: 0.5rem;       /* Espaçamento interno entre o conteúdo e a borda */
+font-size: 1vw;        /* Tamanho da fonte proporcional à largura da tela 1% */
+
+
+   /*FAZER ESSA PARTE QUANDO COMEÇÃO .cartao:hover .cartao-conteudo (LINHA 92)*/
+ backface-visibility: hidden; /* Oculta o verso do elemento quando ele estiver virado (no lado oposto da rotação) */
+
+}
+
+.cartao-conteudo p {
+  padding-top: 4rem;
+}
+
+.cartao-conteudo-pergunta p{
+  color: var(--text-color);
+  font-weight: 500;
+  
+  
+}
+
+
+.cartao-conteudo-resposta p{
+  color: var(--card-back-color);
+  margin-top: 50px;
+  font-weight: 700;
+  
+}
+
+
+/*GIRANDO CARTÃO UTILIZANDO CSS  */
+.cartao:hover .cartao-conteudo {
+
+   transform: rotateY(180deg); /* Gira o conteúdo do cartão 180 graus no eixo Y ao passar o mouse */
+
+}
+
+
+/*FAZER ESSA PARTE QUANDO EU COLOCAR NOVOS CÓDIGOS (.cartao-conteudo h3) (.cartao-conteudo)   */
+.cartao-conteudo-pergunta, .cartao-conteudo-resposta {
+ backface-visibility: hidden; /* Oculta o verso do elemento quando ele estiver virado (no lado oposto da rotação) */
+
+}
+
+.cartao-conteudo-resposta {
+   transform: rotateY(180deg); /* Gira o conteúdo do cartão 180 graus no eixo Y ao passar o mouse */
+
+}
